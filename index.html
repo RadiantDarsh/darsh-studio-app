@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darsh Studio: type a script, get a film</title>
+<meta name="description" content="Darsh Studio makes faceless videos on your own computer: the voice, the pictures, the captions and the sound. For Windows and Mac.">
+<meta property="og:title" content="Darsh Studio: type a script, get a film">
+<meta property="og:description" content="The voice, the pictures, the captions and the sound, made on your own computer. For Windows and Mac.">
+<meta property="og:image" content="https://radiantdarsh.github.io/darsh-studio-app/p/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><img src="favicon.svg" alt="" width="28" height="28">Darsh Studio</a>
+  <nav aria-label="Page">
+    <a href="#script">How it works</a>
+    <a href="#films">Films</a>
+    <a href="#flow">Flow Bridge</a>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Darsh Studio">
+  <video class="hero-film" data-auto muted loop playsinline preload="auto" poster="p/reel.webp" src="v/reel.mp4" aria-label="Moments from videos made with Darsh Studio"></video>
+  <div class="hero-words">
+    <h1 class="cap" data-say>Type a script. <br>Get a film.</h1>
+    <p>Darsh Studio makes faceless videos on your own computer: the voice, the pictures, the captions and the sound.</p>
+    <div class="row">
+      <a class="btn big" href="#download" data-get>Download</a>
+      <button class="btn big ghost" type="button" data-watch="doom">Watch with sound</button>
+    </div>
+  </div>
+</section>
+
+<section class="script" id="script">
+  <div class="wrap">
+    <h2 class="cap" data-say>Every line gets its own shot</h2>
+    <p class="lead">This is the real opening of a 16-minute film. Press a line to jump to it.</p>
+    <div class="reader">
+      <div class="reader-film">
+        <video id="doom" data-auto muted loop playsinline preload="none" poster="p/doom.webp" src="v/doom.mp4" aria-label="The opening of The Story of Doctor Doom"></video>
+        <button class="sound" type="button" data-sound="doom" aria-pressed="false">Sound on</button>
+      </div>
+      <ol class="lines" id="lines"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <h2 class="cap" data-say>Watch it being made</h2>
+    <p class="lead">A quick walk through the studio, with that same film in it. These are its real pages.</p>
+    <div class="screen">
+      <video id="tour" data-auto muted loop playsinline preload="none" poster="p/studio.webp" src="v/studio.mp4" aria-label="A sped-up tour of Darsh Studio, from the first words to the finished film"></video>
+    </div>
+    <div class="steps" id="steps" role="group" aria-label="Jump to a step"></div>
+  </div>
+</section>
+
+<section class="films" id="films">
+  <div class="wrap wide">
+    <h2 class="cap" data-say>One tool, any look</h2>
+    <p class="lead">Cartoon, noir, 3D worlds, cinematic pictures. Press one to watch it with sound.</p>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap">
+    <h2 class="cap" data-say>Flow Bridge fills your storyboard</h2>
+    <p class="lead">A Chrome extension that comes with the app. It makes your shots in Google Flow, with your own account, and puts each one back in its place.</p>
+    <div class="screen">
+      <video data-auto muted loop playsinline preload="none" poster="p/flow.webp" src="v/flow.mp4" aria-label="A sped-up replay: Flow Bridge makes three shots, and each lands in the storyboard"></video>
+    </div>
+    <ul class="three">
+      <li><b>Pictures and clips</b>Every prompt is written in Darsh and filled in for you, with the right shape and references.</li>
+      <li><b>The same people in every shot</b>Your characters go along as references, so Asha still looks like Asha.</li>
+      <li><b>You stay in charge</b>Press Generate yourself, or let Flow Bridge press it. Pause or stop whenever you like.</li>
+    </ul>
+    <div class="result">
+      <video class="tall" data-auto muted loop playsinline preload="none" poster="p/asha.webp" src="v/asha.mp4" aria-label="Asha's tea stall, a finished Short"></video>
+      <div>
+        <h3>The finished Short</h3>
+        <p>Asha’s tea stall. Every picture came through Flow Bridge. Darsh added the voices, the captions and the music.</p>
+        <button class="btn" type="button" data-watch="asha">Watch with sound</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ways" id="ways">
+  <div class="wrap">
+    <h2 class="cap" data-say>Five ways to start</h2>
+    <ul class="five">
+      <li style="--c:#9b86ff"><b>Create</b><span>Bring a script or an idea.</span><span>Get a whole video, with voices, pictures and sound.</span></li>
+      <li style="--c:#ff6fa8"><b>Motion Studio</b><span>Bring a script.</span><span>Get an animated film, drawn in code by Claude.</span></li>
+      <li style="--c:#5b9dff"><b>Assemble</b><span>Bring your voice and your footage.</span><span>Get your clips matched to your words.</span></li>
+      <li style="--c:#ffa14d"><b>Clipping Studio</b><span>Bring a long video.</span><span>Get vertical clips of its best moments.</span></li>
+      <li style="--c:#3ed0b0"><b>Template Studio</b><span>Bring new words each time.</span><span>Get a series that always looks the same.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="yours">
+  <div class="wrap two">
+    <h2 class="cap" data-say>Your computer. Your accounts.</h2>
+    <div class="facts">
+      <p><b>Your videos stay with you.</b> Scripts, voices and films are kept on your computer.</p>
+      <p><b>Use the plan you already have.</b> Connect your own Claude or ChatGPT plan. That needs no API key.</p>
+      <p><b>Start free.</b> The built-in Edge voices cost nothing, and your own pictures work right away.</p>
+      <p><b>Add services when you want them.</b> ElevenLabs, Fish Audio, Gemini, Google Flow, Pexels, Pixabay and more. Each is off until you connect it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <h2 class="cap" data-say>Make your first film</h2>
+    <p class="lead">Version 3.1.0. One installer with everything inside.</p>
+    <div class="gets">
+      <a class="get" data-os="win" href="https://github.com/RadiantDarsh/darsh-studio-app/releases/download/v3.1.0/Darsh-Studio-3.1.0-win-x64.exe"><b>Windows</b><span>Windows 10 and 11</span><i>Download, 285 MB</i></a>
+      <a class="get" data-os="mac" href="https://github.com/RadiantDarsh/darsh-studio-app/releases/download/v3.1.0/Darsh-Studio-3.1.0-mac-arm64.dmg"><b>Mac, Apple chip</b><span>M1 or newer, macOS 14 or newer</span><i>Download, 308 MB</i></a>
+      <a class="get" data-os="intel" href="https://github.com/RadiantDarsh/darsh-studio-app/releases/download/v3.1.0/Darsh-Studio-3.1.0-mac-x64.dmg"><b>Mac, Intel</b><span>macOS 14 or newer</span><i>Download, 316 MB</i></a>
+    </div>
+    <div class="first">
+      <h3>The first time you open it</h3>
+      <p>The app is not signed yet, so your computer asks once.</p>
+      <p><b>Windows:</b> press <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p>
+      <p><b>Mac:</b> drag it into Applications and open it. Then go to <kbd>System Settings</kbd> <kbd>Privacy &amp; Security</kbd> and press <kbd>Open Anyway</kbd>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <h2 class="cap" data-say>Good to know</h2>
+    <details><summary>Do I need a Claude plan?</summary><p>For the best results, yes: Claude writes, plans and draws the animated films, on your own plan. You can also start without one, with your own script, pictures and the free voices.</p></details>
+    <details><summary>Can I use my own voice?</summary><p>Yes. Upload a recording, and the shots and captions are timed to it. Or pick a voice for each speaker.</p></details>
+    <details><summary>Which shapes can it make?</summary><p>16:9 for YouTube, 9:16 for Shorts, Reels and TikTok, and 4:5 or 1:1 for feeds.</p></details>
+    <details><summary>How do I put Flow Bridge in Chrome?</summary><p>Open <code>chrome://extensions</code>, turn on Developer mode, press Load unpacked, and choose the flow-bridge folder that comes with the app. Then press Connect to Darsh.</p><p><b>Windows:</b> <code>%LOCALAPPDATA%\Programs\darsh-studio\resources\studio\extensions\flow-bridge</code></p><p><b>Mac:</b> <code>/Applications/Darsh Studio.app/Contents/Resources/studio/extensions/flow-bridge</code></p></details>
+    <details><summary>How do I get a new version?</summary><p>Download the newer installer and open it. It goes over the old one, and your videos stay.</p></details>
+    <details><summary>Something does not work</summary><p><a href="https://github.com/RadiantDarsh/darsh-studio-app/issues">Tell us what happened</a>, with the version from Settings.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Copyright © 2026 Darsh Studio. All rights reserved.</span>
+    <span><a href="https://github.com/RadiantDarsh/darsh-studio-app/releases">All versions</a> <a href="open-source.html">Open-source parts</a> <a href="https://github.com/RadiantDarsh/darsh-studio-app/issues">Report a problem</a></span>
+  </div>
+</footer>
+
+<dialog id="theatre" aria-label="Film">
+  <video id="theatre-film" controls playsinline></video>
+  <div class="theatre-bar"><p><b id="theatre-name"></b> <span id="theatre-about"></span></p><button class="btn small" type="button" id="theatre-close">Close</button></div>
+</dialog>
+
+<script src="site.js"></script>
+</body>
+</html>
