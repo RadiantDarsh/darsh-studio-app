@@ -84,6 +84,22 @@ section { padding-block: clamp(64px, 7.5vw, 116px); position: relative; }
 .steps button[aria-current="true"] { color: #fff; background: rgba(11, 10, 18, .85); }
 .steps i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--lit); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
+/* the documentary, and where every shot came from */
+.made { background: var(--deep); }
+.made-film { margin-top: clamp(32px, 4vw, 56px); }
+.made [data-kind="a"] { --k: #e3b268; }
+.made [data-kind="f"] { --k: #58c1cf; }
+.made [data-kind="d"] { --k: #a08cff; }
+.shots { display: flex; gap: 3px; margin-top: 16px; }
+.shots button { flex: 1 1 0; min-width: 0; height: 40px; padding: 0; border: 0; border-radius: 4px; background: var(--k); opacity: .42; cursor: pointer; transition: opacity .15s, transform .15s; }
+.shots button:hover, .shots button.past { opacity: .75; }
+.shots button[aria-current="true"] { opacity: 1; transform: scaleY(1.24); }
+.shot-now { display: grid; gap: 4px; align-content: start; margin-top: 24px; min-height: 5.4em; }
+#shot-words { font-size: clamp(20px, 2vw, 28px); line-height: 1.3; font-weight: 600; text-wrap: balance; }
+#shot-from { color: var(--k); }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--soft); font-size: 16px; }
+.kinds li::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--k); margin-right: 9px; vertical-align: -1px; }
+
 /* the wall of films */
 .wall { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(12, 1fr); gap: clamp(20px, 2.4vw, 34px) clamp(10px, 1.4vw, 20px); margin-top: clamp(32px, 4vw, 56px); }
 .tile { grid-column: span 6; display: flex; flex-direction: column; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; text-align: left; font: inherit; }

@@ -9,7 +9,6 @@
     demon: ['The deal', 'From a 16-minute film. Motion Studio.', 'w'],
     saturn: ['If Saturn were our Moon', 'Drawn in code. Motion Studio.', ''],
     tinycity: ['A city never sleeps', 'Drawn in code. Motion Studio.', ''],
-    asha: ['Asha’s tea stall', 'A Short, made with Google Flow. Create.', 'v'],
     wirecard: ['The missing 1.9 billion', 'The opening of a true-crime film. Motion Studio.', 'w'],
     agent47: ['The Story of Agent 47', 'A cold open. Motion Studio.', 'w'],
     doom: ['The Story of Doctor Doom', 'The opening of a 16-minute film. Motion Studio.', 'hide'],
@@ -27,6 +26,9 @@
     [35.333, 'And for most of his life, he fought a demon for one soul, his mother’s.'],
     [39.933, 'So how does a boy from a tent end up owning the whole world?'],
   ];
+  /* the documentary, shot by shot: [starts at, what is said, kind, where it came from] */
+  const KINDS = {a: 'from the archives', f: 'real film', d: 'drawn by Claude'};
+  const SHOTS = [[0.0, "At two minutes past ten, on a Monday morning in 1883,", "f", "Pexels"], [4.33, "an island tore itself apart.", "a", "Wikimedia Commons"], [7.1, "It made the loudest sound in recorded history.", "a", "Wikimedia Commons"], [10.3, "This was Krakatoa.", "a", "Wikimedia Commons"], [12.17, "A volcano in the sea between Java and Sumatra.", "d", "Drawn by Claude"], [15.67, "Forty miles away, the British ship Norham Castle sat in total darkness, under a rain of ash and stone.", "f", "Pexels"], [22.73, "Her captain wrote in his log.", "f", "Pexels"], [24.63, "\"The eardrums of over half my crew have been shattered.", "d", "Drawn by Claude"], [28.1, "My last thoughts are with my dear wife.", "d", "Drawn by Claude"], [30.6, "I am convinced that the Day of Judgement has come.\"", "f", "Pexels"], [34.5, "A hundred miles away, the pressure gauge at a gasworks shot off the scale.", "a", "Wikimedia Commons"], [38.87, "Three thousand miles away, on the island of Rodrigues, people heard the distant roar of heavy guns.", "d", "Drawn by Claude"], [45.3, "There were no guns. It was Krakatoa.", "a", "Wikimedia Commons"], [48.1, "The sound had been travelling for nearly four hours.", "d", "Drawn by Claude"], [51.27, "Then it grew too quiet for anyone to hear.", "d", "Drawn by Claude"], [54.17, "But it kept going.", "d", "Drawn by Claude"], [55.53, "In fifty cities around the world, barometers jumped.", "a", "Wikimedia Commons"], [59.03, "Thirty-four hours later, they jumped again.", "a", "Wikimedia Commons"], [61.67, "The wave had gone all the way around the Earth.", "d", "Drawn by Claude"], [64.3, "And it went around at least three times.", "d", "Drawn by Claude"], [67.13, "On the coast, the sea rose.", "f", "Pexels"], [69.37, "Waves a hundred feet high hit Java and Sumatra.", "d", "Drawn by Claude"], [72.8, "One picked up a steamship,", "d", "Drawn by Claude"], [74.37, "the Berouw, and dropped it more than a mile inland.", "d", "Drawn by Claude"], [77.17, "The official count of the dead was thirty-six thousand, four hundred and seventeen.", "d", "Drawn by Claude"], [83.47, "Two thirds of the island was gone.", "d", "Drawn by Claude"], [85.97, "Its ash spread around the world.", "d", "Drawn by Claude"], [88.17, "In New York, the sunsets burned so red that fire engines were called out.", "f", "Pexels"], [93.4, "Then, in 1927, fishermen saw steam rising from the sea, where Krakatoa had been.", "a", "Wikimedia Commons"], [99.43, "A new volcano was coming up.", "a", "Wikimedia Commons"], [101.43, "Its name is Anak Krakatau. The child of Krakatoa.", "a", "Wikimedia Commons"], [105.53, "And it is still active.", "a", "Wikimedia Commons"]];
   const STEPS = [[0, 'Say what you want'], [6.54, 'The script'], [10.64, 'The cast'], [14.77, '256 shots'], [21.01, 'Voice, music, sound'], [32.88, 'The film']];
 
   /* the wall */
@@ -91,13 +93,39 @@
   (function loop() { walkTour(); requestAnimationFrame(loop); })();
   ['seeked', 'timeupdate'].forEach(e => tour.addEventListener(e, walkTour));
 
+  /* the documentary: a strip as long as the film, one block a shot */
+  const doc = $('#krakatoa'), strip = $('#shots');
+  strip.append(...SHOTS.map(([t, words, kind], n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.kind = kind; b.setAttribute('aria-label', words + ' (' + KINDS[kind] + ')');
+    b.style.flexGrow = Math.max(.6, (n + 1 < SHOTS.length ? SHOTS[n + 1][0] : t + 4) - t);
+    b.onclick = () => { doc.currentTime = t + .03; doc.play().catch(() => {}); };
+    return b;
+  }));
+  $('#kinds').append(...Object.entries(KINDS).map(([k, name]) => {
+    const li = document.createElement('li');
+    li.dataset.kind = k; li.textContent = SHOTS.filter(s => s[2] === k).length + ' shots ' + name;
+    return li;
+  }));
+  let on = -1;
+  const walkDoc = () => {
+    const n = Math.max(0, SHOTS.findLastIndex(([t]) => doc.currentTime + .03 >= t));
+    if (n === on || !SHOTS.length) return;
+    on = n;
+    [...strip.children].forEach((b, i) => { b.setAttribute('aria-current', String(i === n)); b.classList.toggle('past', i < n); });
+    $('#shot-words').textContent = SHOTS[n][1];
+    const from = $('#shot-from'); from.textContent = SHOTS[n][3]; from.dataset.kind = SHOTS[n][2];
+  };
+  (function loop() { walkDoc(); requestAnimationFrame(loop); })();
+  ['seeked', 'timeupdate'].forEach(e => doc.addEventListener(e, walkDoc));
+
   /* the big player */
   const box = $('#theatre'), big = $('#theatre-film');
   const close = () => { big.pause(); big.removeAttribute('src'); big.load(); if (box.open) box.close(); if (!still) $$('video[data-auto]').forEach(v => { if (v.dataset.seen) v.play().catch(() => {}); }); };
   $$('[data-watch]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.watch, [name, about, size] = FILMS[id];
     $$('video[data-auto]').forEach(v => v.pause());
-    if (!film.muted) $('[data-sound="doom"]').click();
+    $$('[data-sound]').forEach(b => { if (!$('#' + b.dataset.sound).muted) b.click(); });
     $('#theatre-name').textContent = name; $('#theatre-about').textContent = about;
     box.classList.toggle('tall', size === 'v'); big.src = `v/${id}.mp4`; big.muted = false; box.showModal(); big.play().catch(() => {});
   }));

@@ -26,7 +26,7 @@ The app is not signed yet, so your computer asks once:
 
 ## Flow Bridge
 
-<a href="https://radiantdarsh.github.io/darsh-studio-app/#flow"><img src="p/readme-flow.webp" alt="Flow Bridge makes three shots in Google Flow, and each lands in the storyboard" width="100%"></a>
+<a href="https://radiantdarsh.github.io/darsh-studio-app/#flow"><img src="p/readme-flow.webp" alt="A storyboard, and Flow Bridge making its shots in Google Flow" width="100%"></a>
 
 A Chrome extension that comes with the app. It makes your shots in Google Flow, with your own account, and puts each one back in its
 place in the storyboard.

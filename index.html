@@ -66,6 +66,23 @@
   </div>
 </section>
 
+<section class="made" id="documentary">
+  <div class="wrap">
+    <h2 class="cap" data-say>One voice recording. A whole documentary.</h2>
+    <p class="lead">Darsh Studio got a script and a recording. It searched real archives, cut in real film, and drew every map itself.</p>
+    <div class="reader-film made-film">
+      <video id="krakatoa" data-auto muted loop playsinline preload="none" poster="p/krakatoa.webp" src="v/krakatoa.mp4" aria-label="Krakatoa: the loudest sound, a finished documentary"></video>
+      <button class="sound" type="button" data-sound="krakatoa" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="shots" id="shots" role="group" aria-label="Every shot of the film. Press one to jump to it."></div>
+    <div class="shot-now">
+      <p id="shot-words"></p>
+      <p id="shot-from"></p>
+    </div>
+    <ul class="kinds" id="kinds"></ul>
+  </div>
+</section>
+
 <section class="films" id="films">
   <div class="wrap wide">
     <h2 class="cap" data-say>One tool, any look</h2>
@@ -79,21 +96,13 @@
     <h2 class="cap" data-say>Flow Bridge fills your storyboard</h2>
     <p class="lead">A Chrome extension that comes with the app. It makes your shots in Google Flow, with your own account, and puts each one back in its place.</p>
     <div class="screen">
-      <video data-auto muted loop playsinline preload="none" poster="p/flow.webp" src="v/flow.mp4" aria-label="A sped-up replay: Flow Bridge makes three shots, and each lands in the storyboard"></video>
+      <video data-auto muted loop playsinline preload="none" poster="p/flow.webp" src="v/flow.mp4" aria-label="A sped-up replay: a storyboard, and Flow Bridge making its shots in Google Flow"></video>
     </div>
     <ul class="three">
       <li><b>Pictures and clips</b>Every prompt is written in Darsh and filled in for you, with the right shape and references.</li>
-      <li><b>The same people in every shot</b>Your characters go along as references, so Asha still looks like Asha.</li>
+      <li><b>The same people in every shot</b>Your characters go along as references, so a face stays the same face.</li>
       <li><b>You stay in charge</b>Press Generate yourself, or let Flow Bridge press it. Pause or stop whenever you like.</li>
     </ul>
-    <div class="result">
-      <video class="tall" data-auto muted loop playsinline preload="none" poster="p/asha.webp" src="v/asha.mp4" aria-label="Asha's tea stall, a finished Short"></video>
-      <div>
-        <h3>The finished Short</h3>
-        <p>Asha’s tea stall. Every picture came through Flow Bridge. Darsh added the voices, the captions and the music.</p>
-        <button class="btn" type="button" data-watch="asha">Watch with sound</button>
-      </div>
-    </div>
   </div>
 </section>
 
