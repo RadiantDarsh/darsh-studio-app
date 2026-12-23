@@ -15,9 +15,9 @@ It makes faceless videos on your own computer: the voice, the pictures, the capt
 
 | | Installer | Works on |
 |:--|:--|:--|
-| **Windows** | [**Darsh-Studio-3.1.1-win-x64.exe**](../../releases/download/v3.1.1/Darsh-Studio-3.1.1-win-x64.exe) | Windows 10 and 11 |
-| **Mac, Apple chip** | [**Darsh-Studio-3.1.1-mac-arm64.dmg**](../../releases/download/v3.1.1/Darsh-Studio-3.1.1-mac-arm64.dmg) | M1 or newer, macOS 14 or newer |
-| **Mac, Intel** | [**Darsh-Studio-3.1.1-mac-x64.dmg**](../../releases/download/v3.1.1/Darsh-Studio-3.1.1-mac-x64.dmg) | macOS 14 or newer |
+| **Windows** | [**Darsh-Studio-3.1.2-win-x64.exe**](../../releases/download/v3.1.2/Darsh-Studio-3.1.2-win-x64.exe) | Windows 10 and 11 |
+| **Mac, Apple chip** | [**Darsh-Studio-3.1.2-mac-arm64.dmg**](../../releases/download/v3.1.2/Darsh-Studio-3.1.2-mac-arm64.dmg) | M1 or newer, macOS 14 or newer |
+| **Mac, Intel** | [**Darsh-Studio-3.1.2-mac-x64.dmg**](../../releases/download/v3.1.2/Darsh-Studio-3.1.2-mac-x64.dmg) | macOS 14 or newer |
 
 The app is not signed yet, so your computer asks once:
 
